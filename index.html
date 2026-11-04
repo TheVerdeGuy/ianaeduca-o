@@ -9,6 +9,10 @@
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       background: linear-gradient(-45deg, #1e3c72, #6a11cb, #2a5298, #2575fc);
@@ -32,6 +36,7 @@
       width: 100%;
       height: 100%;
       z-index: -1;
+      pointer-events: none;
     }
 
     section {
@@ -56,53 +61,59 @@
     canvas {
       max-width: 500px;
       margin: auto;
-    
-    html {
-      scroll-behavior: smooth;
-}
+    }
 
+    .pesquisador-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .pesquisador-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      background-color: rgba(255, 255, 255, 0.15);
     }
   </style>
 </head>
 <body>
-  <!-- 🔹 MENU DE NAVEGAÇÃO SUPERIOR -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow" style="background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px);">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="#">IA na Educação</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="#sobre">O que é IA</a></li>
-        <li class="nav-item"><a class="nav-link" href="#mercado">Mercado</a></li>
-        <li class="nav-item"><a class="nav-link" href="#uso">Uso</a></li>
-        <li class="nav-item"><a class="nav-link" href="#beneficios">Benefícios</a></li>
-        <li class="nav-item"><a class="nav-link" href="#panorama">Panorama</a></li>
-        <li class="nav-item"><a class="nav-link" href="#grafico">Gráfico</a></li>
-        <li class="nav-item"><a class="nav-link" href="#criadores">Criadores</a></li>
-        <li class="nav-item"><a class="nav-link" href="#video">Vídeo</a></li>
-        <li class="nav-item"><a class="nav-link" href="#ebook">E-book</a></li>
-        <li class="nav-item"><a class="nav-link" href="#pesquisadores">Pesquisadores</a></li>
-      </ul>
+  <div id="particles-js"></div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow" style="background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">IA na Educação</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#sobre">O que é IA</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mercado">Mercado</a></li>
+          <li class="nav-item"><a class="nav-link" href="#uso">Uso</a></li>
+          <li class="nav-item"><a class="nav-link" href="#beneficios">Benefícios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#panorama">Panorama</a></li>
+          <li class="nav-item"><a class="nav-link" href="#grafico">Gráfico</a></li>
+          <li class="nav-item"><a class="nav-link" href="#criadores">Criadores</a></li>
+          <li class="nav-item"><a class="nav-link" href="#video">Vídeo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ebook">E-book</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pesquisadores">Pesquisadores</a></li>
+        </ul>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
-<!-- Espaço para compensar a altura da navbar -->
-<div style="height: 80px;"></div>
+  <div style="height: 80px;"></div>
 
-    <div id="particles-js"></div>
-
-  <!-- Cabeçalho -->
   <header class="text-center py-5 position-relative">
     <div style="background-color: rgba(0, 0, 0, 0.5); padding: 30px; border-radius: 10px; display: inline-block;">
       <h1 class="display-4 fw-bold text-white m-0">Inteligência Artificial na Educação</h1>
       <p class="lead text-white m-0">Transformando o futuro do aprendizado com tecnologia</p>
     </div>
   </header>
-  <!-- Sobre IA na Educação -->
+
   <section id="sobre" class="container">
     <h2 class="text-center mb-4">O que é IA na Educação?</h2>
     <p class="text-center">
@@ -113,37 +124,35 @@
     </p>
   </section>
 
-  <!-- 🔹 NOVAS SEÇÕES DE DADOS E FONTES 🔹 -->
-
   <section id="mercado" class="container my-5">
     <h2 class="text-center mb-4">Tamanho do mercado de IA na educação</h2>
     <p class="text-center">
-      O mercado global de IA na educação deve crescer de cerca de <strong>US$ 5,47 bilhões em 2024</strong> para aproximadamente <strong>US$ 7,52 bilhões em 2025</strong>, com taxa de crescimento anual composta estimada (CAGR) de ~37,5%. 
+      O mercado global de IA na educação deve crescer de cerca de <strong>US$ 5,47 bilhões em 2024</strong> para aproximadamente <strong>US$ 7,52 bilhões em 2025</strong>, com taxa de crescimento significativa.
       (<a href="https://www.thebusinessresearchcompany.com/report/ai-in-education-global-market-report" target="_blank" class="text-white text-decoration-underline">thebusinessresearchcompany.com</a>)
     </p>
     <p class="text-center">
-      No segmento K–12 (educação básica), o mercado passou de US$ 0,37 bilhões em 2024 para previsão de mais de <strong>US$ 5,24 bilhões</strong> até 2032. 
-      (<a href="https://www.globenewswire.com/news-release/2025/09/04/3144610/0/en/AI-in-K-12-Education-Market-Size-to-Reach-USD-5-24-Billion-by-2032-Driven-by-AI-Solutions-Cloud-Machine-Learning-and-Virtual-Platforms-Report-by-SNS-Insider.html" target="_blank" class="text-white text-decoration-underline">globenewswire.com</a>)
+      No segmento K–12 (educação básica), o mercado passou de US$ 0,37 bilhões em 2024 para previsão de mais de <strong>US$ 5,24 bilhões</strong> até 2032.
+      (<a href="https://www.globenewswire.com/news-release/2025/09/04/3144610/0/en/AI-in-K-12-Education-Market-Size-to-Reach-USD-5-24-Billion-by-2032-Driven-by-AI-Solutions-Cloud-Machine-Learning-and-GenAI.html" target="_blank" class="text-white text-decoration-underline">globenewswire.com</a>)
     </p>
   </section>
 
   <section id="uso" class="container my-5">
     <h2 class="text-center mb-4">Como se usa IA no ensino e aprendizagem</h2>
     <ul class="list-group list-group-flush">
-      <li class="list-group-item bg-transparent text-white">Cerca de <strong>54% dos estudantes</strong> usam IA de forma semanal ou mais. (<a href="https://www.demandsage.com/ai-in-education-statistics/" class="text-white text-decoration-underline" target="_blank">demandsage.com</a>)</li>
-      <li class="list-group-item bg-transparent text-white">Relatório Microsoft (2025): estudantes usam IA para “brainstorming” (37 %), resumir informações (33 %) e receber feedback (32 %). (<a href="https://www.microsoft.com/en-us/education/blog/2025/08/ai-in-education-report-insights-to-support-teaching-and-learning/" target="_blank" class="text-white text-decoration-underline">microsoft.com</a>)</li>
-      <li class="list-group-item bg-transparent text-white">Entre professores, 31 % usam IA para criar aulas; 24 % para simplificar tópicos complexos; 23 % para diferenciar instrução. (<a href="https://www.microsoft.com/en-us/education/blog/2025/08/ai-in-education-report-insights-to-support-teaching-and-learning/" target="_blank" class="text-white text-decoration-underline">microsoft.com</a>)</li>
+      <li class="list-group-item bg-transparent text-white">Cerca de <strong>54% dos estudantes</strong> usam IA de forma semanal ou mais. (<a href="https://www.demandsage.com/ai-in-education-statistics/" target="_blank" class="text-white text-decoration-underline">demandSage</a>)</li>
+      <li class="list-group-item bg-transparent text-white">Relatório Microsoft (2025): estudantes usam IA para “brainstorming” (37 %), resumir informações (33 %) e receber feedback (32 %). (<a href="https://www.microsoft.com/en-us/microsoft-365/blog/2025/02/11/new-microsoft-education-study-shows-ai-is-boosting-student-engagement-learning-and-assessment/" target="_blank" class="text-white text-decoration-underline">Microsoft</a>)</li>
+      <li class="list-group-item bg-transparent text-white">Entre professores, 31 % usam IA para criar aulas; 24 % para simplificar tópicos complexos; 23 % para diferenciar instrução. (<a href="https://www.edsurge.com/news/2025/02/11/teachers-are-using-ai-in-classrooms-according-to-new-report" target="_blank" class="text-white text-decoration-underline">EdSurge</a>)</li>
     </ul>
   </section>
 
   <section id="beneficios" class="container my-5">
     <h2 class="text-center mb-4">Benefícios e desafios da IA na educação</h2>
     <p class="text-center">
-      Estudos apontam que ferramentas de IA conseguem gerar um efeito positivo no desempenho dos estudantes (por exemplo, “effect size” g ≈ 0,867) em meta-análise recente. 
+      Estudos apontam que ferramentas de IA conseguem gerar um efeito positivo no desempenho dos estudantes (por exemplo, “effect size” g ≈ 0,867) em meta-análise recente.
       (<a href="https://techkv.com/ai-in-education-statistics/" target="_blank" class="text-white text-decoration-underline">techkv.com</a>)
     </p>
     <p class="text-center">
-      Contudo, a adoção exige formação docente, políticas claras e atenção à ética e ao viés algorítmico. 
+      Contudo, a adoção exige formação docente, políticas claras e atenção à ética e ao viés algorítmico.
       (<a href="https://arxiv.org/abs/2504.19673" target="_blank" class="text-white text-decoration-underline">arxiv.org</a>)
     </p>
   </section>
@@ -151,7 +160,7 @@
   <section id="panorama" class="container my-5">
     <h2 class="text-center mb-4">Panorama global (e implicações para o Brasil)</h2>
     <p class="text-center">
-      Em 2025, estima-se que a IA represente aproximadamente <strong>15-20%</strong> do mercado total de EdTech (tecnologia educacional) e poderá atingir 30-35% até 2030. 
+      Em 2025, estima-se que a IA represente aproximadamente <strong>15-20%</strong> do mercado total de EdTech (tecnologia educacional) e poderá atingir 30-35% até 2030.
       (<a href="https://quickmarketpitch.com/blogs/news/education-ai-how-big" target="_blank" class="text-white text-decoration-underline">quickmarketpitch.com</a>)
     </p>
     <p class="text-center">
@@ -159,7 +168,6 @@
     </p>
   </section>
 
-  <!-- Gráfico -->
   <section id="grafico" class="container text-center">
     <h2 class="mb-4">Uso de IA na Educação — Comparativo</h2>
     <p class="mb-4">
@@ -244,7 +252,6 @@
     </div>
   </section>
 
-  <!-- Criadores -->
   <section id="criadores" class="container">
     <h2 class="text-center mb-5">Criadores do Projeto</h2>
     <div class="row g-4">
@@ -263,13 +270,12 @@
     </div>
   </section>
 
-  <!-- Vídeo -->
   <section id="video" class="container">
     <h2 class="text-center mb-5">Vídeo: Como a IA está mudando a Educação</h2>
     <div class="row align-items-center">
       <div class="col-md-6">
         <div class="ratio ratio-16x9">
-          <iframe src="https://www.youtube.com/watch?v=IrqVZuO6v1E" title="Vídeo sobre IA na educação" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/IrqVZuO6v1E" title="Vídeo sobre IA na educação" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
       </div>
       <div class="col-md-6">
@@ -280,13 +286,12 @@
     </div>
   </section>
 
-  <!-- E-book -->
   <section id="ebook" class="container">
     <h2 class="text-center mb-5">E-book Gratuito</h2>
     <div class="row align-items-center">
       <div class="col-md-6">
         <p>
-          Baixe gratuitamente nosso e-book "Inteligência Artificial na Educação: Um guia completo para estudantes", que traz uma visão aprofundada sobre o uso de inteligência artificial no ensino básico, médio e superior.
+          Baixe gratuitamente nosso e-book "Inteligência Artificial na Educação: Um guia completo para estudantes", que traz uma visão aprofundada sobre o uso de inteligência artificial no ensino.
         </p>
         <a href="ebook.pdf" download class="btn btn-light download-btn">📘 Baixar E-book</a>
       </div>
@@ -296,66 +301,45 @@
     </div>
   </section>
 
-<!-- Autores e Pesquisadores -->
-<section id="pesquisadores" class="container">
-  <h2 class="text-center mb-5">Pesquisadores e Autores sobre IA na Educação</h2>
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="card p-3 h-100 position-relative pesquisador-card">
-        <h5 class="mb-2">Rose Luckin</h5>
-        <p class="mb-4">
-          Professora da UCL, defende o uso da IA para personalizar o ensino e ampliar o papel dos professores como mentores.
-        </p>
-        <a href="pesquisadores/luckin.html" target="_blank" rel="noopener" class="stretched-link"></a>
+  <section id="pesquisadores" class="container">
+    <h2 class="text-center mb-5">Pesquisadores e Autores sobre IA na Educação</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-3 h-100 position-relative pesquisador-card">
+          <h5 class="mb-2">Rose Luckin</h5>
+          <p class="mb-4">
+            Professora da UCL, defende o uso da IA para personalizar o ensino e ampliar o papel dos professores como mentores.
+          </p>
+          <a href="pesquisadores/luckin.html" target="_blank" rel="noopener" class="stretched-link"></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 h-100 position-relative pesquisador-card">
+          <h5 class="mb-2">Neil Selwyn</h5>
+          <p class="mb-4">
+            Pesquisador australiano que analisa criticamente o impacto social da IA na educação e os desafios éticos envolvidos.
+          </p>
+          <a href="pesquisadores/selwyn.html" target="_blank" rel="noopener" class="stretched-link"></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 h-100 position-relative pesquisador-card">
+          <h5 class="mb-2">António Moreira</h5>
+          <p class="mb-4">
+            Professor português que estuda a integração das tecnologias digitais e IA no processo de ensino-aprendizagem.
+          </p>
+          <a href="pesquisadores/moreira.html" target="_blank" rel="noopener" class="stretched-link"></a>
+        </div>
       </div>
     </div>
-    <div class="col-md-4">
-      <div class="card p-3 h-100 position-relative pesquisador-card">
-        <h5 class="mb-2">Neil Selwyn</h5>
-        <p class="mb-4">
-          Pesquisador australiano que analisa criticamente o impacto social da IA na educação e os desafios éticos envolvidos.
-        </p>
-        <a href="pesquisadores/selwyn.html" target="_blank" rel="noopener" class="stretched-link"></a>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card p-3 h-100 position-relative pesquisador-card">
-        <h5 class="mb-2">António Moreira</h5>
-        <p class="mb-4">
-          Professor português que estuda a integração das tecnologias digitais e IA no processo de ensino-aprendizagem.
-        </p>
-        <a href="pesquisadores/moreira.html" target="_blank" rel="noopener" class="stretched-link"></a>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- Efeito de hover nos pesquisadores -->
-<style>
-  .pesquisador-card {
-    background-color: rgba(255, 255, 255, 0.1);
-    border: none;
-    color: white;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-  }
-
-  .pesquisador-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    background-color: rgba(255, 255, 255, 0.15);
-  }
-</style>
-
-  <!-- Rodapé -->
   <footer class="text-center py-4 mt-5">
     <p>&copy; 2025 Inteligência Artificial na Educação. Todos os direitos reservados.</p>
   </footer>
 
-  <!-- Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Partículas -->
   <script>
     particlesJS("particles-js", {
       particles: {
@@ -383,4 +367,3 @@
   </script>
 </body>
 </html>
-
